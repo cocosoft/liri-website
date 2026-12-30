@@ -65,13 +65,13 @@ const pkg = JSON.parse(read('app/package.json')) as { version?: string };
 if (!pkg.version) fail('app/package.json 中没有 version 字段');
 
 // 工具数：TOOL_NAMES_COUNT（口径＝全量 ∧ 可实例化，不含默认关闭的 flag-gated 工具）
-const toolNames = read('app/src/constants/toolNames.generated.ts');
+const toolNames = read('packages/infra/src/constants/toolNames.generated.ts');
 const toolMatch = toolNames.match(/TOOL_NAMES_COUNT\s*=\s*(\d+)/);
 if (!toolMatch) fail('toolNames.generated.ts 中未找到 TOOL_NAMES_COUNT，请先运行 bun run gen:toolnames');
 const tools = Number(toolMatch[1]);
 
 // 渠道数：ChannelCatalog 条目
-const catalog = read('app/src/channels/ChannelCatalog.ts');
+const catalog = read('packages/channels/src/channels/ChannelCatalog.ts');
 const channels = (catalog.match(/^\s+type: '/gm) ?? []).length;
 if (channels === 0) fail('ChannelCatalog.ts 中未解析到任何渠道，目录结构可能已变更');
 

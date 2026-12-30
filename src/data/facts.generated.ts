@@ -4,13 +4,13 @@
 // 事实源：app/package.json、toolNames.generated.ts、ChannelCatalog.ts、app/src、client/src
 
 export const generatedFacts = {
-  version: '0.5.22',
-  tools: 69,
+  version: '0.4.0',
+  tools: 83,
   channels: 27,
-  tsFiles: 4109,
-  tsLines: '98 万',
-  desktopComponents: 429,
-  snapshot: '2026-11-01',
+  tsFiles: 1985,
+  tsLines: '49 万',
+  desktopComponents: 741,
+  snapshot: '2026-12-31',
 } as const;
 
 /** 采集时点（构建日），用于页面「数据快照」标注 */
