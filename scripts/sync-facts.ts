@@ -19,6 +19,8 @@ const here = dirname(fileURLToPath(import.meta.url));
 const websiteRoot = resolve(here, '..');
 const repoRoot = process.env.LIRI_ROOT ?? resolve(websiteRoot, '..');
 const appSrc = join(repoRoot, 'app', 'src');
+const packagesSrc = join(repoRoot, 'packages');
+const sharedSrc = join(repoRoot, 'shared');
 const clientSrc = join(repoRoot, 'client', 'src');
 const outFile = join(websiteRoot, 'src', 'data', 'facts.generated.ts');
 const checkOnly = process.argv.includes('--check');
@@ -75,8 +77,15 @@ const catalog = read('packages/channels/src/channels/ChannelCatalog.ts');
 const channels = (catalog.match(/^\s+type: '/gm) ?? []).length;
 if (channels === 0) fail('ChannelCatalog.ts 中未解析到任何渠道，目录结构可能已变更');
 
-// 代码规模：app/src 下 .ts/.tsx
-const tsFiles = walk(appSrc, ['.ts', '.tsx']);
+// #2725：代码规模统一口径 = app/src + packages + shared 下 .ts/.tsx（全仓实现代码，
+// 与 app/src-only 口径不可比；排除 node_modules/dist，行数以 \n 切分含末行）
+const tsFiles = [
+  ...new Set([
+    ...walk(appSrc, ['.ts', '.tsx']),
+    ...walk(packagesSrc, ['.ts', '.tsx']),
+    ...walk(sharedSrc, ['.ts', '.tsx']),
+  ]),
+];
 const tsFileCount = tsFiles.length;
 const tsLineCount = countLines(tsFiles);
 
@@ -91,7 +100,7 @@ const tsLinesWan = `${Math.round(tsLineCount / 10000)} 万`;
 const banner = `// ⚠️ 本文件由 scripts/sync-facts.ts 自动生成，请勿手改。
 // 重新生成：bun run sync:facts
 // 校验漂移：bun run sync:facts:check
-// 事实源：app/package.json、toolNames.generated.ts、ChannelCatalog.ts、app/src、client/src
+// 事实源：app/package.json、toolNames.generated.ts、ChannelCatalog.ts、app/src + packages + shared、client/src
 `;
 
 const content = `${banner}
