@@ -51,7 +51,7 @@ export const ko = {
       status: '프로젝트 상태',
       evolution: '개발 로그',
       support: 'Liri 후원하기',
-      discussions: 'Discussions (곧 시작)',
+      discussions: 'Discussions',
       copyright: '© {year} Liri. Released under MIT License.',
       stats:
         'TS 파일 {tsFiles}개 · 도구 {tools}개 · 보안 {securityLayers}계층 · 채널 {channels}개 · Buddy 종 {buddySpecies}가지',

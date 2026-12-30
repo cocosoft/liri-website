@@ -51,7 +51,7 @@ export const ja = {
       status: 'プロジェクトの状態',
       evolution: '開発ログ',
       support: 'Liri を支援する',
-      discussions: 'Discussions（近日開始）',
+      discussions: 'Discussions',
       copyright: '© {year} Liri. Released under MIT License.',
       stats:
         '{tsFiles} TS ファイル · {tools} ツール · {securityLayers} 層のセキュリティ · {channels} チャネル · {buddySpecies} 種の Buddy',

@@ -56,7 +56,7 @@ const zh = {
     status: '项目状态',
     evolution: '演进记录',
     support: '支持 Liri',
-    discussions: 'Discussions（即将开启）',
+    discussions: 'Discussions 讨论区',
     copyright: '© {year} Liri. Released under MIT License.',
     stats:
       '{tsFiles} TS 文件 · {tools} 工具 · {securityLayers} 层安全 · {channels} 渠道 · {buddySpecies} 种 Buddy',
@@ -137,7 +137,7 @@ const en = {
     status: 'Project status',
     evolution: 'Build log',
     support: 'Support Liri',
-    discussions: 'Discussions (opening soon)',
+    discussions: 'Discussions',
     copyright: '© {year} Liri. Released under MIT License.',
     stats:
       '{tsFiles} TS files · {tools} tools · {securityLayers} security layers · {channels} channels · {buddySpecies} Buddy species',

@@ -51,7 +51,7 @@ export const ar = {
       status: 'حالة المشروع',
       evolution: 'سجل التطوير',
       support: 'دعم Liri',
-      discussions: 'Discussions (قريباً)',
+      discussions: 'Discussions',
       copyright: '© {year} Liri. Released under MIT License.',
       stats:
         '{tsFiles} ملف TS · {tools} أداة · {securityLayers} طبقات أمان · {channels} قناة · {buddySpecies} نوع Buddy',

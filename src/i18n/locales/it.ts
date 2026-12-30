@@ -52,7 +52,7 @@ export const it = {
       status: 'Stato del progetto',
       evolution: 'Registro di sviluppo',
       support: 'Sostenere Liri',
-      discussions: 'Discussions (in apertura)',
+      discussions: 'Discussions',
       copyright: '© {year} Liri. Rilasciato con licenza MIT.',
       stats:
         '{tsFiles} file TS · {tools} strumenti · {securityLayers} livelli di sicurezza · {channels} canali · {buddySpecies} specie di Buddy',
