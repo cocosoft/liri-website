@@ -1,14 +1,28 @@
 ---
 import DocsList from '../../../components/docs/DocsList.astro';
 import { getCollection } from 'astro:content';
-import { PREFIXED_LOCALES } from '../../../i18n';
+import { getLangFromUrl, PREFIXED_LOCALES } from '../../../i18n';
+import { cloudLabels } from '../../../data/cloud';
 
 export function getStaticPaths() {
   return PREFIXED_LOCALES.map((lang) => ({ params: { lang } }));
 }
 
+const lang = getLangFromUrl(Astro.url);
+const cloud = cloudLabels[lang];
 // 文档目前只有中英两版：非中文语言先用英文原文，页面上会标注
-const entries = (await getCollection('docsEn')).sort((a, b) => a.data.order - b.data.order);
+const entries = [
+  ...(await getCollection('docsEn')).sort((a, b) => a.data.order - b.data.order),
+  {
+    id: 'cloud',
+    data: {
+      title: cloud.docs,
+      description: cloud.docsDesc,
+      group: 'Cloud',
+      order: 100,
+    },
+  },
+];
 ---
 
 <DocsList entries={entries} />

@@ -1,0 +1,146 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DocsHeader from './docs/DocsHeader.astro';
+import Footer from './Footer.astro';
+import { getLangFromUrl, localizePath } from '../i18n';
+import { CLOUD_LINKS, cloudLabels, cloudPageCopy } from '../data/cloud';
+
+const lang = getLangFromUrl(Astro.url);
+const labels = cloudLabels[lang];
+const copy = cloudPageCopy[lang === 'zh' ? 'zh' : 'en'];
+const showFallbackNote = lang !== 'zh' && lang !== 'en';
+---
+
+<Layout title={`${copy.title} — Liri`} description={copy.description}>
+  <DocsHeader />
+
+  <main class="max-w-5xl mx-auto px-6 py-12">
+    {showFallbackNote && (
+      <p class="mb-6 text-xs font-mono text-surface-600">{copy.fallbackNote}</p>
+    )}
+
+    <section class="relative overflow-hidden rounded-2xl border border-surface-800/50 bg-surface-950/50 p-6 sm:p-10 mb-10">
+      <div class="absolute top-0 right-0 w-72 h-72 rounded-full bg-brand-500/10 blur-3xl pointer-events-none"></div>
+      <div class="relative z-10 max-w-3xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono text-brand-300 bg-brand-500/10 border border-brand-500/20 mb-5">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-400"></span>
+          {copy.eyebrow}
+        </span>
+        <h1 class="text-3xl sm:text-4xl font-bold mb-4">
+          <span class="gradient-text">{copy.heroTitle}</span>
+        </h1>
+        <p class="text-surface-300 leading-relaxed mb-7">{copy.heroDesc}</p>
+        <div class="flex flex-wrap gap-3">
+          <a
+            href={CLOUD_LINKS.auth}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-linear-to-r from-brand-500 to-orange-500 text-white font-semibold text-sm hover:opacity-95 transition-opacity"
+          >
+            {labels.auth}
+          </a>
+          <a
+            href={CLOUD_LINKS.console}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-surface-700 text-surface-200 font-semibold text-sm hover:border-surface-500 hover:bg-surface-900/50 transition-colors"
+          >
+            {labels.console}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid sm:grid-cols-3 gap-4 mb-12">
+      {copy.cards.map((card) => (
+        <div class="glass-card p-5">
+          <h2 class="text-base font-semibold text-surface-100 mb-2">{card.title}</h2>
+          <p class="text-xs text-surface-400 leading-relaxed">{card.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <section class="mb-12">
+      <h2 class="text-xl sm:text-2xl font-bold mb-3">
+        <span class="gradient-text">{copy.authTitle}</span>
+      </h2>
+      <p class="text-surface-400 leading-relaxed mb-5">{copy.authIntro}</p>
+      <ol class="space-y-3 mb-5">
+        {copy.authSteps.map((step, index) => (
+          <li class="flex gap-3 text-sm text-surface-300 leading-relaxed">
+            <span class="shrink-0 w-6 h-6 rounded-full bg-brand-500/15 border border-brand-500/30 text-brand-300 text-xs font-mono flex items-center justify-center">
+              {index + 1}
+            </span>
+            <span>{step}</span>
+          </li>
+        ))}
+      </ol>
+      <div class="glass-card p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <p class="text-xs text-surface-500 leading-relaxed">{copy.authNote}</p>
+        <a
+          href={CLOUD_LINKS.auth}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="shrink-0 inline-flex items-center justify-center px-4 py-2 rounded-lg border border-brand-500/40 text-brand-300 text-sm font-semibold hover:bg-brand-500/10 transition-colors"
+        >
+          {labels.auth}
+        </a>
+      </div>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-xl sm:text-2xl font-bold mb-3">
+        <span class="gradient-text">{copy.consoleTitle}</span>
+      </h2>
+      <p class="text-surface-400 leading-relaxed mb-5">{copy.consoleIntro}</p>
+      <ul class="space-y-2 mb-5">
+        {copy.consolePoints.map((point) => (
+          <li class="flex gap-2 text-sm text-surface-300 leading-relaxed">
+            <span class="text-brand-400">•</span>
+            <span>{point}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="glass-card p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <p class="text-xs text-surface-500 leading-relaxed">{copy.consoleNote}</p>
+        <a
+          href={CLOUD_LINKS.console}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="shrink-0 inline-flex items-center justify-center px-4 py-2 rounded-lg border border-surface-700 text-surface-200 text-sm font-semibold hover:border-surface-500 hover:bg-surface-900/50 transition-colors"
+        >
+          {labels.console}
+        </a>
+      </div>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-xl sm:text-2xl font-bold mb-5">
+        <span class="gradient-text">{copy.boundaryTitle}</span>
+      </h2>
+      <div class="space-y-3">
+        {copy.boundaryPoints.map((point) => (
+          <div class="glass-card p-5">
+            <h3 class="text-sm font-semibold text-surface-100 mb-1">{point.title}</h3>
+            <p class="text-xs text-surface-400 leading-relaxed">{point.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="glass-card p-6">
+      <h2 class="text-lg font-semibold text-surface-100 mb-2">{copy.docsTitle}</h2>
+      <p class="text-sm text-surface-400 leading-relaxed mb-4">{copy.docsIntro}</p>
+      <a
+        href={localizePath('/docs', lang)}
+        class="inline-flex items-center gap-2 text-sm font-semibold text-brand-400 hover:text-brand-300 transition-colors"
+      >
+        {copy.docsLink}
+        <span aria-hidden="true" class="rtl:hidden">→</span>
+        <span aria-hidden="true" class="ltr:hidden">←</span>
+      </a>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

@@ -4,9 +4,11 @@ import { getLangFromUrl, localizePath, pick } from '../i18n';
 import { isIterating } from '../data/site';
 import { ui } from '../i18n/ui';
 import LangSwitcher from './LangSwitcher.astro';
+import { cloudLabels } from '../data/cloud';
 
 const lang = getLangFromUrl(Astro.url);
 const t = pick(ui, Astro.url);
+const cloud = cloudLabels[lang];
 
 const links = [
   { href: '#capabilities', label: t.nav.capabilities },
@@ -42,6 +44,7 @@ const links = [
           </a>
         ))}
         <a href={localizePath('/docs', lang)} class="whitespace-nowrap text-brand-400 hover:text-brand-300 transition-colors">{t.nav.docs}</a>
+        <a href={localizePath('/docs/cloud', lang)} class="whitespace-nowrap text-surface-400 hover:text-surface-200 transition-colors">{cloud.nav}</a>
       </div>
 
       <LangSwitcher />
@@ -73,6 +76,7 @@ const links = [
       <a href={link.href} class="block px-4 py-3 rounded-xl text-surface-300 hover:text-surface-100 hover:bg-surface-800/50 transition-colors text-base font-medium">{link.label}</a>
     ))}
     <a href={localizePath('/docs', lang)} class="block px-4 py-3 rounded-xl text-brand-400 hover:text-brand-300 hover:bg-surface-800/50 transition-colors text-base font-medium">{t.nav.docs}</a>
+    <a href={localizePath('/docs/cloud', lang)} class="block px-4 py-3 rounded-xl text-surface-300 hover:text-surface-100 hover:bg-surface-800/50 transition-colors text-base font-medium">{cloud.nav}</a>
   </div>
 </div>
 

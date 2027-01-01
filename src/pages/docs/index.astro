@@ -1,8 +1,23 @@
 ---
 import DocsList from '../../components/docs/DocsList.astro';
 import { getCollection } from 'astro:content';
+import { getLangFromUrl } from '../../i18n';
+import { cloudLabels } from '../../data/cloud';
 
-const entries = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order);
+const lang = getLangFromUrl(Astro.url);
+const cloud = cloudLabels[lang];
+const entries = [
+  ...(await getCollection('docs')).sort((a, b) => a.data.order - b.data.order),
+  {
+    id: 'cloud',
+    data: {
+      title: cloud.docs,
+      description: cloud.docsDesc,
+      group: lang === 'zh' ? '云端服务' : 'Cloud',
+      order: 100,
+    },
+  },
+];
 ---
 
 <DocsList entries={entries} />

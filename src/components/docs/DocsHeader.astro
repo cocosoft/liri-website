@@ -4,9 +4,11 @@ import { getLangFromUrl, localizePath, pick } from '../../i18n';
 import { isIterating } from '../../data/site';
 import { ui } from '../../i18n/ui';
 import LangSwitcher from '../LangSwitcher.astro';
+import { cloudLabels } from '../../data/cloud';
 
 const lang = getLangFromUrl(Astro.url);
 const t = pick(ui, Astro.url);
+const cloud = cloudLabels[lang];
 ---
 
 <header class={`border-b border-surface-800/40 sticky ${isIterating ? 'top-9' : 'top-0'} z-40 bg-surface-975/85 backdrop-blur-xl`}>
@@ -18,6 +20,7 @@ const t = pick(ui, Astro.url);
     </a>
     <div class="flex items-center gap-3">
       <a href={localizePath('/docs', lang)} class="text-sm text-surface-400 hover:text-surface-200 transition-colors">{t.docs.all}</a>
+      <a href={localizePath('/docs/cloud', lang)} class="text-sm text-surface-400 hover:text-surface-200 transition-colors">{cloud.nav}</a>
       <LangSwitcher />
     </div>
   </div>
